@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* ── Light Colour System ── */
+    /* Backgrounds */
+    --slate-900: #F8F9FB;      /* was near-black → now near-white page bg */
+    --slate-800: #EFF2F7;      /* was dark section → now subtle cool-grey section */
+    --slate-700: #E2E8F2;      /* was darkest → now border-range grey */
+
+    /* Brand */
+    --ink-blue: #1B3A6B;       /* stays — primary brand navy */
+    --ink-blue-light: #2A5298; /* stays — mid navy */
+    --accent: #1D4ED8;         /* was light blue → now deeper ink blue (AA contrast on white) */
+    --accent-warm: #B45309;    /* was gold → now deeper amber (readable on white) */
+
+    /* Text */
+    --off-white: #1A2233;      /* was cream text → now near-black for light bg */
+    --muted: #4B5D7A;          /* was light muted → now readable mid-slate */
+
+    /* Borders */
+    --border: rgba(29, 78, 216, 0.12);
+    --border-strong: rgba(29, 78, 216, 0.25);
+
+    /* Surfaces */
+    --surface-card: #FFFFFF;
+    --surface-alt: #EFF2F7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--slate-900);  /* #F8F9FB */
+    color: var(--off-white);             /* #1A2233 */
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--ink-blue);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: white;
+  }
+
+  * { box-sizing: border-box; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

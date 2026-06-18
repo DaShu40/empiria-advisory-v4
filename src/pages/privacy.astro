@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Privacy Policy (Singapore / General) — EMPIRIA Advisory"
+  description="EMPIRIA Advisory's Privacy Notice for Singapore and general visitors, aligned with Singapore's Personal Data Protection Act (PDPA)."
+>
+<style>
+:root {
+  --slate-900: #F8F9FB;
+  --slate-800: #EFF2F7;
+  --ink-blue: #1B3A6B;
+  --accent: #1D4ED8;
+  --off-white: #1A2233;
+  --muted: #4B5D7A;
+  --border: rgba(29, 78, 216, 0.12);
+  --border-strong: rgba(29, 78, 216, 0.28);
+}
+* { box-sizing: border-box; }
+body { background: var(--slate-900); color: var(--off-white); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.container { max-width: 800px; margin: 0 auto; padding: 0 2rem; }
+#header { position: sticky; top: 0; z-index: 100; background: rgba(248,249,251,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.header-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; }
+.logo-mark { width: 28px; height: 28px; background: var(--accent); color: white; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; border-radius: 2px; }
+.logo-text { font-size: 0.9375rem; font-weight: 600; color: var(--ink-blue); letter-spacing: 0.05em; text-transform: uppercase; }
+.logo-text em { font-style: normal; font-weight: 300; color: var(--muted); }
+.header-right { display: flex; align-items: center; gap: 1.25rem; }
+.jurisdiction-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.625rem; letter-spacing: 0.15em; text-transform: uppercase; color: #1B6B3A; background: rgba(27,107,58,0.1); border: 1px solid rgba(27,107,58,0.25); padding: 3px 8px; border-radius: 2px; }
+.switch-link, .back-link { font-size: 0.8125rem; color: var(--muted); text-decoration: none; }
+.switch-link:hover, .back-link:hover { color: var(--accent); }
+.legal-page { padding: 4rem 0 6rem; }
+.legal-hero { margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border); }
+.jurisdiction-flag { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.flag-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; padding: 4px 10px; border-radius: 2px; }
+.flag-badge.sg { color: white; background: #1B6B3A; }
+.flag-law { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); }
+h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; color: var(--ink-blue); margin-bottom: 0.75rem; }
+.meta { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); margin-bottom: 1.5rem; }
+.eu-notice { display: flex; gap: 0.75rem; align-items: center; padding: 1rem 1.25rem; background: rgba(27,94,155,0.06); border: 1px solid rgba(27,94,155,0.2); border-radius: 4px; margin-top: 1.25rem; }
+.eu-notice span { font-size: 0.875rem; color: var(--muted); }
+.eu-notice a { color: var(--accent); text-decoration: none; font-weight: 500; white-space: nowrap; }
+.eu-notice a:hover { text-decoration: underline; }
+.legal-body h2 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 500; color: var(--ink-blue); margin-top: 2.5rem; margin-bottom: 0.875rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+.legal-body p { font-size: 0.9375rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
+.legal-body strong { color: var(--off-white); }
+.legal-body ul { list-style: none; padding: 0; margin: 0.75rem 0; }
+.legal-body li { font-size: 0.9375rem; color: var(--muted); padding: 0.4rem 0 0.4rem 1.25rem; position: relative; border-bottom: 1px solid var(--border); line-height: 1.6; }
+.legal-body li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+footer { background: var(--ink-blue); padding: 2rem 0; margin-top: 4rem; }
+.footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+footer p { font-size: 0.8125rem; color: rgba(255,255,255,0.45); margin: 0; }
+.footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.footer-links a { font-size: 0.8125rem; color: rgba(255,255,255,0.65); text-decoration: none; }
+.footer-links a:hover { color: white; }
+</style>
+
+<header id="header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">E</span>
+      <span class="logo-text">EMPIRIA <em>Advisory</em></span>
+    </a>
+    <div class="header-right">
+      <span class="jurisdiction-badge">SG / General</span>
+      <a href="/privacy-eu" class="switch-link">EU/EEA residents: view GDPR Notice →</a>
+      <a href="/" class="back-link">← Home</a>
+    </div>
+  </div>
+</header>
+
+<main class="legal-page">
+  <div class="container">
+    <div class="legal-hero">
+      <div class="jurisdiction-flag">
+        <span class="flag-badge sg">Singapore / General</span>
+        <span class="flag-law">PDPA — Personal Data Protection Act 2012</span>
+      </div>
+      <h1>Privacy Notice</h1>
+      <p class="meta">Effective date: 1 June 2025 · Last reviewed: June 2025</p>
+      <p style="font-size:0.9375rem;color:var(--muted);line-height:1.75">
+        This Privacy Notice applies to visitors and contacts who are not residents of the EU or EEA.
+        It describes how EMPIRIA Advisory collects, uses, and protects your personal data in
+        accordance with Singapore's Personal Data Protection Act 2012 (PDPA) and general
+        privacy principles.
+      </p>
+      <div class="eu-notice">
+        <span>🇪🇺</span>
+        <span>EU/EEA resident? A separate GDPR-compliant Privacy Notice applies to you.</span>
+        <a href="/privacy-eu">View EU/EEA Privacy Notice →</a>
+      </div>
+    </div>
+
+    <div class="legal-body">
+      <h2>1. Data Controller</h2>
+      <p><strong>EMPIRIA Advisory</strong> is the organisation responsible for your personal data.
+      Contact: <a href="mailto:advisor@empiriadvisory.com">advisor@empiriadvisory.com</a></p>
+
+      <h2>2. Data We Collect</h2>
+      <p>We collect only what is strictly necessary:</p>
+      <ul>
+        <li><strong>Technical log data</strong> — IP address, browser type, page visited, timestamp. Collected automatically for server security. Retained 30 days, then deleted.</li>
+        <li><strong>Contact data</strong> — Name (if provided) and email address when you contact us by email. Used solely to respond to your enquiry. Retained 3 years from last contact.</li>
+      </ul>
+      <p>We do not use advertising trackers, behavioural analytics, or third-party profiling tools of any kind.</p>
+
+      <h2>3. Purpose and Use</h2>
+      <p>Personal data is used only for the purpose for which it was collected: website security (log data) and responding to enquiries (contact data). We do not use your data for marketing, sell it to third parties, or combine it with third-party datasets.</p>
+
+      <h2>4. Disclosure</h2>
+      <p>We do not disclose personal data to third parties except where required by applicable law or regulatory authority.</p>
+
+      <h2>5. Security</h2>
+      <p>We implement reasonable security arrangements including HTTPS/TLS encryption, access controls, and minimal data collection to protect personal data from unauthorised access, loss, or disclosure.</p>
+
+      <h2>6. Access and Correction</h2>
+      <p>Under the PDPA, you have the right to request access to your personal data held by us, and to request correction of inaccurate data. Submit requests to <a href="mailto:advisor@empiriadvisory.com">advisor@empiriadvisory.com</a>. We will respond within 30 days.</p>
+
+      <h2>7. Withdrawal of Consent</h2>
+      <p>You may withdraw consent to our processing of your personal data at any time by contacting us. Withdrawal does not affect the lawfulness of processing before withdrawal. Note that withdrawal may affect our ability to respond to your enquiry.</p>
+
+      <h2>8. Cookies</h2>
+      <p>This website uses no non-essential cookies. No cookie consent banner is required.</p>
+
+      <h2>9. Updates</h2>
+      <p>We may update this notice periodically. The effective date at the top of this page reflects the most recent revision.</p>
+
+      <h2>10. Contact</h2>
+      <p><a href="mailto:advisor@empiriadvisory.com">advisor@empiriadvisory.com</a> — subject line: <em>Privacy Request</em></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>© 2025 EMPIRIA Advisory</p>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/privacy">Privacy (SG / General)</a>
+      <a href="/privacy-eu">Privacy (EU/EEA)</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </div>
+</footer>

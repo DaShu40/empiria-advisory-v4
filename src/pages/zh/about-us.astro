@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Logo from '../../components/Logo.astro';
+import LangSwitcher from '../../components/LangSwitcher.astro';
+---
+<Layout title="关于我们 — EMPIRIA Advisory" description="EMPIRIA Advisory：我们是谁、如何工作，以及我们对负责任商业实践的承诺。">
+<style>
+:root { --slate-900:#F8F9FB;--slate-800:#EFF2F7;--ink-blue:#1B3A6B;--accent:#1D4ED8;--off-white:#1A2233;--muted:#4B5D7A;--border:rgba(29,78,216,0.12); }
+* { box-sizing: border-box; }
+body { background: var(--slate-900); color: var(--off-white); font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+#header { position:sticky;top:0;z-index:100;background:rgba(248,249,251,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border); }
+.header-inner { max-width:1200px;margin:0 auto;padding:0 2rem;height:64px;display:flex;align-items:center;gap:1.5rem; }
+nav { flex:1;display:flex;justify-content:center; }
+nav ul { display:flex;gap:2rem;list-style:none;padding:0;margin:0; }
+nav a { font-size:0.8125rem;color:var(--muted);text-decoration:none; }
+nav a:hover,nav a[aria-current] { color:var(--ink-blue); }
+.header-right { display:flex;align-items:center;gap:0.875rem; }
+.btn-cta { display:inline-block;background:var(--accent);color:white;padding:0.5rem 1.25rem;font-size:0.8125rem;font-weight:500;text-decoration:none;border-radius:2px; }
+.container { max-width:1200px;margin:0 auto;padding:4rem 2rem; }
+h1 { font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:500;color:var(--ink-blue);margin-bottom:1rem; }
+.notice { padding:1.5rem;background:rgba(29,78,216,0.05);border:1px solid var(--border);border-radius:4px;font-size:0.9375rem;color:var(--muted);line-height:1.7; }
+.notice a { color:var(--accent); }
+footer { background:var(--ink-blue);padding:2rem;margin-top:4rem; }
+.footer-inner { max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center; }
+footer p { color:rgba(255,255,255,0.45);font-size:0.8125rem;margin:0; }
+.footer-links a { font-size:0.8125rem;color:rgba(255,255,255,0.65);text-decoration:none;margin-left:1.5rem; }
+</style>
+<header id="header">
+  <div class="header-inner">
+    <Logo variant="light" lang="zh" />
+    <nav><ul>
+      <li><a href="/zh/services">服务领域</a></li>
+      <li><a href="/zh/about-us" aria-current="page">关于我们</a></li>
+    </ul></nav>
+    <div class="header-right">
+      <LangSwitcher currentLang="zh" currentPath="/about-us" />
+      <a href="/zh/#contact" class="btn-cta">预约咨询</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <h1>关于 EMPIRIA Advisory</h1>
+  <div class="notice">
+    <p>本页中文版正在完善中。如需了解完整的关于我们内容，包括我们的使命、工作方式及负责任商业实践承诺，请访问英文版页面。</p>
+    <p style="margin-top:0.75rem"><a href="/about-us">查看英文版"关于我们" →</a></p>
+    <p style="margin-top:0.5rem;font-size:0.875rem">如需中文咨询，请发送邮件至：<a href="mailto:advisor@empiriadvisory.com">advisor@empiriadvisory.com</a></p>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <Logo variant="dark" lang="zh" />
+    <p>© 2025 EMPIRIA Advisory</p>
+    <div><a href="/" class="footer-links" style="margin-left:0">English</a><a href="/zh/" class="footer-links">中文</a></div>
+  </div>
+</footer>
+</Layout>

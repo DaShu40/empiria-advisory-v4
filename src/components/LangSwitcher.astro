@@ -1,0 +1,59 @@
+---
+interface Props {
+  currentLang: 'en' | 'zh';
+  currentPath?: string;
+}
+const { currentLang, currentPath = '/' } = Astro.props;
+
+// Map en → zh equivalents and back
+const altLang = currentLang === 'en' ? 'zh' : 'en';
+const altPath = currentLang === 'en'
+  ? '/zh' + (currentPath === '/' ? '/' : currentPath)
+  : currentPath.replace(/^\/zh/, '') || '/';
+const altLabel = currentLang === 'en' ? '中文' : 'EN';
+const altTitle = currentLang === 'en' ? '切换至中文' : 'Switch to English';
+---
+
+<a href={altPath} class="lang-switcher" title={altTitle} aria-label={altTitle}
+   onclick={`sessionStorage.setItem('empiria-lang','${altLang}');`}>
+  <span class="lang-icon">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="2" y1="12" x2="22" y2="12"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+  </span>
+  <span class="lang-label">{altLabel}</span>
+</a>
+
+<style>
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--muted, #4B5D7A);
+  text-decoration: none;
+  padding: 4px 10px;
+  border: 1px solid var(--border, rgba(29,78,216,0.15));
+  border-radius: 2px;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.lang-switcher:hover {
+  color: var(--accent, #1D4ED8);
+  border-color: var(--accent, #1D4ED8);
+}
+.lang-icon { display: flex; align-items: center; }
+/* On dark backgrounds */
+.lang-switcher.dark {
+  color: rgba(255,255,255,0.6);
+  border-color: rgba(255,255,255,0.2);
+}
+.lang-switcher.dark:hover {
+  color: white;
+  border-color: white;
+}
+</style>

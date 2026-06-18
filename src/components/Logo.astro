@@ -1,0 +1,69 @@
+---
+interface Props {
+  variant?: 'light' | 'dark'; // light = on light bg, dark = on dark/navy bg
+  lang?: 'en' | 'zh';
+}
+const { variant = 'light', lang = 'en' } = Astro.props;
+const href = lang === 'zh' ? '/zh/' : '/';
+---
+<a href={href} class={`logo logo--${variant}`} aria-label="EMPIRIA Advisory">
+  <span class="logo-mark">E</span>
+  <span class="logo-text">
+    <span class="logo-empiria">EMPIRIA</span>
+    <em class="logo-advisory">{lang === 'zh' ? '咨询' : 'Advisory'}</em>
+  </span>
+</a>
+
+<style>
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 2px;
+  background: #1D4ED8;
+  color: white;
+  flex-shrink: 0;
+}
+.logo-text {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+/* EMPIRIA — always near-black regardless of page */
+.logo--light .logo-empiria {
+  color: #1A2233;
+  font-weight: 700;
+}
+/* Advisory — muted */
+.logo--light .logo-advisory {
+  color: #4B5D7A;
+  font-weight: 300;
+  font-style: normal;
+}
+/* On dark/navy footer */
+.logo--dark .logo-empiria {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.logo--dark .logo-advisory {
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+  font-style: normal;
+}
+</style>
